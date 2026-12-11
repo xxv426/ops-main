@@ -1,0 +1,30 @@
+read.xxvlab.com {
+	import security_headers
+
+	# Supabase Auth and PostgREST through Kong (same origin avoids CORS).
+	@supabase path /auth/v1/* /rest/v1/*
+	handle @supabase {
+		reverse_proxy kong:8000
+	}
+
+	# Keyless same-origin passthrough to Gemini's OpenAI-compatible API.
+	# Readest Web's AI Assistant sends HTTP-Referer and X-Title headers that
+	# trigger a 403 CORS preflight from Google; stripping them here lets the
+	# browser call Gemini cleanly using the user's own API key in Readest UI.
+	handle_path /gemini/v1/* {
+		uri prepend /v1beta/openai
+		reverse_proxy https://generativelanguage.googleapis.com {
+			header_up Host generativelanguage.googleapis.com
+			header_up -HTTP-Referer
+			header_up -X-Title
+			header_up -Origin
+			flush_interval -1
+		}
+	}
+
+	# Readest Next.js web client.
+	handle {
+		encode zstd gzip
+		reverse_proxy client:3000
+	}
+}

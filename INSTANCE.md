@@ -11,6 +11,7 @@ everyday forms are in [docs/commands](docs/commands/README.md).
 |---|---|---|
 | [xxvlab](apps/xxvlab) | xxvlab.com, www, stats, talk | `micro`, `b2` |
 | [vaultwarden](apps/vaultwarden) | vault.xxvlab.com | `micro`, `b2`, plus 7 local copies |
+| [readest](apps/readest) | read.xxvlab.com | `micro`, `b2` (database; books in Cloudflare R2) |
 
 ## This server
 
@@ -35,4 +36,4 @@ were retagged `xxvlab` and are pruned by the same policy.
 ## Alerts (/etc/ops/alert.env)
 
 SMTP email, plus a heartbeat per app to Gatus on the standby server
-(`backup_main-xxvlab`, `backup_main-vaultwarden`).
+(`backup_main-xxvlab`, `backup_main-vaultwarden`, `backup_main-readest`).

@@ -8,6 +8,7 @@
 |---|---|---|
 | [xxvlab](apps/xxvlab) | xxvlab.com、www、stats、talk | `micro`、`b2` |
 | [vaultwarden](apps/vaultwarden) | vault.xxvlab.com | `micro`、`b2`，另加 7 份本地副本 |
+| [readest](apps/readest) | read.xxvlab.com | `micro`、`b2`（数据库；电子书存 Cloudflare R2） |
 
 ## 这台服务器
 
@@ -27,4 +28,4 @@ restic 密码是 `/etc/ops/restic-password`，密码管理器里和离线各有�
 
 ## 告警（/etc/ops/alert.env）
 
-SMTP 邮件，外加每个应用向备用服务器上的 Gatus 发送心跳（`backup_main-xxvlab`、`backup_main-vaultwarden`）。
+SMTP 邮件，外加每个应用向备用服务器上的 Gatus 发送心跳（`backup_main-xxvlab`、`backup_main-vaultwarden`、`backup_main-readest`）。
