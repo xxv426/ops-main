@@ -12,7 +12,7 @@ read.xxvlab.com {
 	# trigger a 403 CORS preflight from Google; stripping them here lets the
 	# browser call Gemini cleanly using the user's own API key in Readest UI.
 	handle_path /gemini/v1/* {
-		uri prepend /v1beta/openai
+		rewrite * /v1beta/openai{uri}
 		reverse_proxy https://generativelanguage.googleapis.com {
 			header_up Host generativelanguage.googleapis.com
 			header_up -HTTP-Referer
